@@ -120,6 +120,6 @@ eval "$(starship init zsh)"
 eval "$(pyenv init -)"
 eval "$(fnm env --use-on-cd)"
 
-[ "$(tty)" = "/dev/tty1" ] && ! pgrep -x sway >/dev/null && exec sway --unsupported-gpu
+[ "$(tty)" = "/dev/tty1" ] && ! pgrep -x sway >/dev/null && exec sway
 
-. "$HOME/.local/bin/env"
+#. "$HOME/.local/bin/env"

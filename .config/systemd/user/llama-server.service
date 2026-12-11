@@ -1,0 +1,27 @@
+[Unit]
+Description=llama-server (Qwen4-35B-A3B)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h
+# Engram table is read from disk on demand instead of being kept resident
+Environment=LLAMA_ARG_LAZY_MODE=on
+ExecStart=%h/.unsloth/llama.cpp/llama-server \
+  -m %h/.cache/huggingface/hub/models--unsloth--Qwen4-35B-A3B-GGUF/snapshots/3260a77d6f04ad2a5b227b1915b6a1d148140fad/UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf \
+  --mmproj %h/.cache/huggingface/hub/models--unsloth--Qwen4-35B-A3B-GGUF/snapshots/3260a77d6f04ad2a5b227b1915b6a1d148140fad/mmproj-F16.gguf \
+  --alias unsloth/Qwen4-35B-A3B-GGUF \
+  --host 127.0.0.1 --port 8888 \
+  --api-key-file %E/llama-server/api-key \
+  --device Vulkan0 -ngl 99 --fit off \
+  -c 131072 --parallel 4 --kv-unified --flash-attn on --no-context-shift \
+  --ctx-checkpoints 11 --jinja --metrics \
+  --reasoning on --chat-template-kwargs '{"preserve_thinking": true}' \
+  --spec-type draft-mtp --spec-draft-n-max 2 --spec-draft-sampling probabilistic \
+  --sleep-idle-seconds 900
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

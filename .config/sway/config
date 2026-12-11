@@ -21,8 +21,7 @@ input "type:touchpad" {
 }
 
 seat * xcursor_theme Breeze_Light 24
-# adaptive_sync disabled — unreliable with NVIDIA + sway --unsupported-gpu
-# output * adaptive_sync on
+output * adaptive_sync on
 
 # Workspace names
 set $ws1 "1"
@@ -184,15 +183,15 @@ bindsym $mod+Ctrl+8 move container to workspace $ws8
 bindsym $mod+Ctrl+9 move container to workspace $ws9
 
 # Workspaces on monitors (Assign outputs to workspaces)
-workspace $ws1 output DP-2
-workspace $ws2 output DP-2
-workspace $ws3 output DP-2
-workspace $ws4 output DP-2
-workspace $ws5 output DP-2
-workspace $ws6 output DP-2
-workspace $ws7 output DP-2
-workspace $ws8 output DP-2
-workspace $ws9 output DP-1
+workspace $ws1 output "Philips Consumer Electronics Company PHL 345E2 UK02042033177"
+workspace $ws2 output "Philips Consumer Electronics Company PHL 345E2 UK02042033177"
+workspace $ws3 output "Philips Consumer Electronics Company PHL 345E2 UK02042033177"
+workspace $ws4 output "Philips Consumer Electronics Company PHL 345E2 UK02042033177"
+workspace $ws5 output "Philips Consumer Electronics Company PHL 345E2 UK02042033177"
+workspace $ws6 output "Philips Consumer Electronics Company PHL 345E2 UK02042033177"
+workspace $ws7 output "Philips Consumer Electronics Company PHL 345E2 UK02042033177"
+workspace $ws8 output "Philips Consumer Electronics Company PHL 345E2 UK02042033177"
+workspace $ws9 output "ASUSTek COMPUTER INC PA348CGV NBLMQS074486"
 
 # Workspace assign
 assign [class="discord"] $ws1
@@ -221,8 +220,6 @@ for_window [app_id="qt5ct"] floating enable
 for_window [class="Xfce4-.*settings.*"] floating enable
 for_window [class="Xfce4-.*manager.*"] floating enable
 for_window [title="Emulator"] floating enable
-for_window [class="Nvidia-settings"] floating enable
-for_window [app_id="nvidia-settings"] floating enable
 for_window [class="btop"] floating enable
 for_window [app_id="btop"] floating enable
 for_window [app_id="anki"] floating enable
@@ -255,9 +252,14 @@ for_window [class="firefox" title="Picture-in-Picture"] sticky enable
 bindsym F11 --release exec --no-startup-id killall buy.sh
 
 # Autostart
-exec_always --no-startup-id swaymsg "output DP-1 res 3440x1440 pos 0 0; output DP-2 res 3440x1440 pos 3440 0; output HDMI-A-1 disable"
+output "Philips Consumer Electronics Company PHL 345E2 UK02042033177" mode 3440x1440@74.983Hz pos 3440 0
+output "ASUSTek COMPUTER INC PA348CGV NBLMQS074486" mode 3440x1440@119.99Hz pos 0 0
 
-exec --no-startup-id systemctl --user import-environment WAYLAND_DISPLAY SWAYSOCK DISPLAY && dbus-update-activation-environment --systemd WAYLAND_DISPLAY SWAYSOCK DISPLAY && systemctl --user start sway-session.target
+# Laptop lid: turn the internal panel off when closed (external monitors stay active)
+bindswitch --reload --locked lid:on output eDP-1 disable
+bindswitch --reload --locked lid:off output eDP-1 enable
+
+exec --no-startup-id systemctl --user import-environment WAYLAND_DISPLAY SWAYSOCK DISPLAY XDG_CURRENT_DESKTOP && dbus-update-activation-environment --systemd WAYLAND_DISPLAY SWAYSOCK DISPLAY XDG_CURRENT_DESKTOP && systemctl --user start sway-session.target
 exec --no-startup-id echo "" | /usr/bin/gnome-keyring-daemon --unlock
 exec --no-startup-id fcitx5 -d
 exec --no-startup-id swayidle -w timeout 1800 'noctalia msg session lock'

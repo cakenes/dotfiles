@@ -1,0 +1,16 @@
+[Unit]
+Description=Qwen Code Daemon Server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStartPre=/usr/bin/mkdir -p %h/.local/share/qwen-empty
+ExecStart=/usr/bin/qwen serve --port 4170 --hostname 127.0.0.1
+WorkingDirectory=%h/.local/share/qwen-empty
+Restart=on-failure
+RestartSec=5
+Environment=HOME=%h
+
+[Install]
+WantedBy=default.target

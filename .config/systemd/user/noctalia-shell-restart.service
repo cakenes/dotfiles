@@ -1,0 +1,6 @@
+[Unit]
+Description=Restart Noctalia Shell (mitigates known sync_file FD leak, see quickshell issue #723)
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/systemctl --user restart noctalia-shell.service
