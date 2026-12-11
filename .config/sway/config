@@ -182,16 +182,7 @@ bindsym $mod+Ctrl+7 move container to workspace $ws7
 bindsym $mod+Ctrl+8 move container to workspace $ws8
 bindsym $mod+Ctrl+9 move container to workspace $ws9
 
-# Workspaces on monitors (Assign outputs to workspaces)
-workspace $ws1 output "Philips Consumer Electronics Company PHL 345E2 UK02042033177"
-workspace $ws2 output "Philips Consumer Electronics Company PHL 345E2 UK02042033177"
-workspace $ws3 output "Philips Consumer Electronics Company PHL 345E2 UK02042033177"
-workspace $ws4 output "Philips Consumer Electronics Company PHL 345E2 UK02042033177"
-workspace $ws5 output "Philips Consumer Electronics Company PHL 345E2 UK02042033177"
-workspace $ws6 output "Philips Consumer Electronics Company PHL 345E2 UK02042033177"
-workspace $ws7 output "Philips Consumer Electronics Company PHL 345E2 UK02042033177"
-workspace $ws8 output "Philips Consumer Electronics Company PHL 345E2 UK02042033177"
-workspace $ws9 output "ASUSTek COMPUTER INC PA348CGV NBLMQS074486"
+# Workspaces on monitors: assigned dynamically by scripts/workspace-layout.sh
 
 # Workspace assign
 assign [class="discord"] $ws1
@@ -252,12 +243,14 @@ for_window [class="firefox" title="Picture-in-Picture"] sticky enable
 bindsym F11 --release exec --no-startup-id killall buy.sh
 
 # Autostart
-output "Philips Consumer Electronics Company PHL 345E2 UK02042033177" mode 3440x1440@74.983Hz pos 3440 0
-output "ASUSTek COMPUTER INC PA348CGV NBLMQS074486" mode 3440x1440@119.99Hz pos 0 0
+output "Philips Consumer Electronics Company PHL 345E2 UK02042033177" mode 3440x1440@74.983Hz
+output "ASUSTek COMPUTER INC PA348CGV NBLMQS074486" mode 3440x1440@119.99Hz
 
 # Laptop lid: turn the internal panel off when closed (external monitors stay active)
-bindswitch --reload --locked lid:on output eDP-1 disable
-bindswitch --reload --locked lid:off output eDP-1 enable
+bindswitch --reload --locked lid:on exec ~/.config/scripts/lid.sh on
+bindswitch --reload --locked lid:off exec ~/.config/scripts/lid.sh off
+exec_always --no-startup-id ~/.config/scripts/lid.sh auto
+exec_always --no-startup-id ~/.config/scripts/workspace-layout.sh
 
 exec --no-startup-id systemctl --user import-environment WAYLAND_DISPLAY SWAYSOCK DISPLAY XDG_CURRENT_DESKTOP && dbus-update-activation-environment --systemd WAYLAND_DISPLAY SWAYSOCK DISPLAY XDG_CURRENT_DESKTOP && systemctl --user start sway-session.target
 exec --no-startup-id echo "" | /usr/bin/gnome-keyring-daemon --unlock
