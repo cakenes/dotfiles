@@ -145,6 +145,8 @@ layer = "overlay"
 follow_focused_output = true
 
 [osd]
+# volume / media / brightness popups only on the screen that has focus
+follow_focused_output = true
 position = "top_right"
 hide_delay_ms = 2000
 background_opacity = 1.0
