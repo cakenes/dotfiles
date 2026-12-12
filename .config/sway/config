@@ -273,5 +273,8 @@ bindsym --locked XF86AudioMicMute exec noctalia msg mic-mute
 bindsym $mod+p exec ~/.config/scripts/lid.sh toggle
 # Copilot key (sends Super+Shift+F23 = XF86Assistant): Qwen Code web UI
 bindsym XF86Assistant exec chromium --new-window --app=http://127.0.0.1:4170/
+# power button: noctalia session menu (needs HandlePowerKey=ignore in
+# /etc/systemd/logind.conf.d/power-key.conf, or logind powers off first)
+bindsym XF86PowerOff exec noctalia msg panel-toggle session
 
 include ~/.config/sway/noctalia
