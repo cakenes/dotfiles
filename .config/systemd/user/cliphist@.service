@@ -1,0 +1,13 @@
+[Unit]
+Description=Clipboard history watcher (%i)
+After=sway-session.target
+PartOf=sway-session.target
+
+[Service]
+# instances: cliphist@text, cliphist@image
+ExecStart=/usr/bin/wl-paste --type %i --watch cliphist store
+Restart=on-failure
+RestartSec=2s
+
+[Install]
+WantedBy=sway-session.target

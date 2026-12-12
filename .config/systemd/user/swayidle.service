@@ -1,0 +1,15 @@
+[Unit]
+Description=Laptop OLED idle: dim after 2 min, power off after 4 min
+After=sway-session.target
+PartOf=sway-session.target
+
+[Service]
+# %% is a literal % in unit files
+ExecStart=/usr/bin/swayidle -w \
+    timeout 120 'brightnessctl -d amdgpu_bl1 -s set 10%%' resume 'brightnessctl -d amdgpu_bl1 -r' \
+    timeout 240 'swaymsg "output eDP-1 power off"' resume 'swaymsg "output eDP-1 power on"'
+Restart=on-failure
+RestartSec=2s
+
+[Install]
+WantedBy=sway-session.target

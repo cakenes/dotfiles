@@ -1,0 +1,13 @@
+[Unit]
+Description=Sway screen and workspace layout listener
+After=sway-session.target
+PartOf=sway-session.target
+
+[Service]
+# "child" runs the listener in the foreground (no self-daemonizing)
+ExecStart=%h/.config/scripts/workspace-layout.sh child
+Restart=on-failure
+RestartSec=2s
+
+[Install]
+WantedBy=sway-session.target

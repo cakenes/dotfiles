@@ -1,0 +1,12 @@
+[Unit]
+Description=Fcitx5 input method
+After=sway-session.target
+PartOf=sway-session.target
+
+[Service]
+ExecStart=/usr/bin/fcitx5
+Restart=on-failure
+RestartSec=2s
+
+[Install]
+WantedBy=sway-session.target

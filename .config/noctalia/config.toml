@@ -71,9 +71,13 @@ start = ["control-center", "sysmon-cpu", "sysmon-ram", "sysmon-gpu-temp", "launc
 center = ["media", "workspaces"]
 end = ["tray", "screenshot", "notifications", "volume", "clipboard", "bluetooth", "network", "clock"]
 
-# v4 showed the bar only on eDP-1 / DP-2
-[bar.main.monitor.dp1]
-match = "DP-1"
+# Bar only on the rightmost screen (Philips): hide it on the laptop and the ASUS
+[bar.main.monitor.laptop]
+match = "eDP-1"
+enabled = false
+
+[bar.main.monitor.asus]
+match = "PA348CGV"
 enabled = false
 
 # ── Bar widgets ───────────────────────────────────────────────────────────────
@@ -143,7 +147,8 @@ tooltip_format = "{:%H:%M %a, %b %d}"
 background_opacity = 1.0
 keep_dismissed_in_history = true
 layer = "overlay"
-monitors = ["DP-2"]
+# show each notification only on the screen that has focus
+follow_focused_output = true
 
 [osd]
 position = "top_right"
