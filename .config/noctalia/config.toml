@@ -71,14 +71,8 @@ start = ["control-center", "sysmon-cpu", "sysmon-ram", "sysmon-gpu-temp", "launc
 center = ["media", "workspaces"]
 end = ["tray", "screenshot", "notifications", "volume", "clipboard", "bluetooth", "network", "clock"]
 
-# Bar only on the rightmost screen (Philips): hide it on the laptop and the ASUS
-[bar.main.monitor.laptop]
-match = "eDP-1"
-enabled = false
-
-[bar.main.monitor.asus]
-match = "PA348CGV"
-enabled = false
+# The bar is shown only on the rightmost screen at runtime by
+# scripts/workspace-layout.sh (noctalia msg bar-show / bar-hide)
 
 # ── Bar widgets ───────────────────────────────────────────────────────────────
 

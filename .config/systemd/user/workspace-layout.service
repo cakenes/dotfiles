@@ -1,7 +1,9 @@
 [Unit]
 Description=Sway screen and workspace layout listener
-After=sway-session.target
-PartOf=sway-session.target
+# also restarted with noctalia, which shows its bar on every screen again
+# after a restart; the script then re-hides all but the rightmost one
+After=sway-session.target noctalia-shell.service
+PartOf=sway-session.target noctalia-shell.service
 
 [Service]
 # "child" runs the listener in the foreground (no self-daemonizing)
