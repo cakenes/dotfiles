@@ -267,4 +267,11 @@ bindsym XF86AudioPrev exec noctalia msg media previous
 bindsym --locked XF86MonBrightnessUp exec noctalia msg brightness-up eDP-1
 bindsym --locked XF86MonBrightnessDown exec noctalia msg brightness-down eDP-1
 
+# Laptop special keys
+bindsym --locked XF86AudioMicMute exec noctalia msg mic-mute
+# display-switch key (sends Super+P): laptop panel off/on (stays on if it's the only screen)
+bindsym $mod+p exec ~/.config/scripts/lid.sh toggle
+# Copilot key (sends Super+Shift+F23 = XF86Assistant): Qwen Code web UI
+bindsym XF86Assistant exec chromium --new-window --app=http://127.0.0.1:4170/
+
 include ~/.config/sway/noctalia
