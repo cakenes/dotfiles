@@ -63,9 +63,9 @@ mode "Game" {
 bindsym $mod+e exec --no-startup-id nautilus -w
 bindsym $mod+w exec --no-startup-id chromium
 bindsym $mod+Return exec --no-startup-id alacritty
-bindsym Print exec grimshot copy screen
-bindsym $mod+Print exec grimshot copy active
-bindsym $mod+Shift+Print exec grimshot copy area
+bindsym Print exec --no-startup-id sh -c 'mkdir -p ~/pictures/screenshot && grim ~/pictures/screenshot/$(date +%Y-%m-%d_%H-%M-%S).png'
+bindsym $mod+Shift+w exec --no-startup-id sh -c 'grim -g "$(slurp)" - | wl-copy'
+bindsym $mod+Shift+F2 exec --no-startup-id sh -c 'grim - | wl-copy'
 bindsym $mod+c exec --no-startup-id galculator
 bindsym $mod+j exec --no-startup-id ~/.config/scripts/japandict-lookup.sh
 bindsym $mod+n exec --no-startup-id alacritty --class btop -o "window.dimensions.lines=40" -o "window.dimensions.columns=180" -e btop
@@ -119,7 +119,6 @@ bindsym $mod+Ctrl+s layout tabbed
 # Reload, restart, exit
 bindsym $mod+Shift+c reload
 bindsym $mod+Shift+r restart
-bindsym $mod+Shift+e exec "swaynag -t warning -m 'You pressed the exit shortcut. Do you really want to exit sway? This will end your Wayland session.' -B 'Yes, exit sway' 'swaymsg exit'"
 
 # client.focused | client.focused_inactive | client.unfocused | client.urgent | client.placeholder | client.background
 client.focused #195092 #195092 #FFFFFF #195092 #195092
