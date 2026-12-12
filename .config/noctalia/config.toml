@@ -129,6 +129,10 @@ show_label = false
 show_label = false
 vpn_status = "replace"
 
+[widget.network.actions]
+right = "exec nm-connection-editor"
+middle = "exec noctalia msg network-toggle"
+
 [widget.clock]
 format = "{:%H:%M %a, %b %d}"
 tooltip_format = "{:%H:%M %a, %b %d}"

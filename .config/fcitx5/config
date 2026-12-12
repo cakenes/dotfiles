@@ -50,7 +50,7 @@
 
 [Behavior]
 # Activate input method by default
-ActiveByDefault=True
+ActiveByDefault=False
 # Reset state on Focus In
 # resetStateWhenFocusIn=No
 # Share Input State
