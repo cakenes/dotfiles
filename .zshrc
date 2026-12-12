@@ -117,7 +117,6 @@ export DO_NOT_TRACK=true
 
 eval "$(zoxide init zsh --cmd cd)"
 eval "$(starship init zsh)"
-eval "$(pyenv init -)"
 eval "$(fnm env --use-on-cd)"
 
 [ "$(tty)" = "/dev/tty1" ] && ! pgrep -x sway >/dev/null && exec sway
