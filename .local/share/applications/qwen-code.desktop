@@ -1,0 +1,11 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Qwen Code
+Comment=Open the Qwen Code web UI
+Exec=chromium --new-window --app=http://127.0.0.1:4170/
+Icon=applications-development
+Terminal=false
+StartupNotify=true
+Categories=Development;
+Keywords=qwen;ai;assistant;code;
