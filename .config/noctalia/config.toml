@@ -25,6 +25,8 @@ sort_by_usage = true
 pinned = ["res-dual.desktop", "res-single.desktop", "res-triple.desktop"]
 
 [shell.panel]
+# sway has no blur, so translucent panels just look see-through
+transparency_mode = "solid"
 launcher_placement = "attached"
 clipboard_placement = "attached"
 control_center_placement = "attached"
