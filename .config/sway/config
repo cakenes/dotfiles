@@ -1,6 +1,17 @@
 set $mod Mod4
 floating_modifier $mod
 
+set $ws1 "1"
+set $ws2 "2"
+set $ws3 "3"
+set $ws4 "4"
+set $ws5 "5"
+set $ws6 "6"
+set $ws7 "7"
+set $ws8 "8"
+set $ws9 "9"
+
+# Input
 input "type:keyboard" {
     xkb_layout fi
 }
@@ -21,106 +32,19 @@ input "type:touchpad" {
 }
 
 seat * xcursor_theme Breeze_Light 24
+
+# Output
 output * adaptive_sync on
+output eDP-1 scale 1.5
+output "Philips Consumer Electronics Company PHL 345E2 UK02042033177" mode 3440x1440@74.983Hz
+output "ASUSTek COMPUTER INC PA348CGV NBLMQS074486" mode 3440x1440@119.99Hz
 
-# Workspace names
-set $ws1 "1"
-set $ws2 "2"
-set $ws3 "3"
-set $ws4 "4"
-set $ws5 "5"
-set $ws6 "6"
-set $ws7 "7"
-set $ws8 "8"
-set $ws9 "9"
+# Appearance
+default_border pixel 1
+default_floating_border pixel 1
+gaps inner 8
+gaps outer 0
 
-# Game Mode
-mode "Game" {
-    bindsym $mod+Shift+e mode "default"
-
-    bindsym $mod+1 workspace $ws1
-    bindsym $mod+2 workspace $ws2
-    bindsym $mod+3 workspace $ws3
-    bindsym $mod+4 workspace $ws4
-    bindsym $mod+5 workspace $ws5
-    bindsym $mod+6 workspace $ws6
-    bindsym $mod+7 workspace $ws7
-    bindsym $mod+8 workspace $ws8
-    bindsym $mod+9 workspace $ws9
-
-    # move to workspace
-    bindsym $mod+Shift+1 move container to workspace $ws1
-    bindsym $mod+Shift+2 move container to workspace $ws2
-    bindsym $mod+Shift+3 move container to workspace $ws3
-    bindsym $mod+Shift+4 move container to workspace $ws4
-    bindsym $mod+Shift+5 move container to workspace $ws5
-    bindsym $mod+Shift+6 move container to workspace $ws6
-    bindsym $mod+Shift+7 move container to workspace $ws7
-    bindsym $mod+Shift+8 move container to workspace $ws8
-    bindsym $mod+Shift+9 move container to workspace $ws9
-}
-
-bindsym $mod+e exec --no-startup-id nautilus -w
-bindsym $mod+w exec --no-startup-id chromium
-bindsym $mod+Return exec --no-startup-id alacritty
-bindsym Print exec --no-startup-id sh -c 'mkdir -p ~/pictures/screenshot && grim ~/pictures/screenshot/$(date +%Y-%m-%d_%H-%M-%S).png'
-bindsym $mod+Shift+w exec --no-startup-id sh -c 'grim -g "$(slurp)" - | wl-copy'
-bindsym $mod+Shift+F2 exec --no-startup-id sh -c 'grim - | wl-copy'
-bindsym $mod+c exec --no-startup-id galculator
-bindsym $mod+j exec --no-startup-id ~/.config/scripts/japandict-lookup.sh
-bindsym $mod+n exec --no-startup-id alacritty --class btop -o "window.dimensions.lines=40" -o "window.dimensions.columns=180" -e btop
-bindsym $mod+d exec --no-startup-id noctalia msg panel-toggle launcher
-bindsym $mod+l exec --no-startup-id noctalia msg session lock
-# Kill focused window
-bindsym $mod+q exec --no-startup-id ~/.config/scripts/kill.sh
-bindsym $mod+Shift+q [con_id="__focused__" instance="^(?!dropdown_).*$"] kill
-
-# Change focus
-bindsym $mod+Left focus left
-bindsym $mod+Down focus down
-bindsym $mod+Up focus up
-bindsym $mod+Right focus right
-
-# Move focus workspace
-bindsym $mod+Ctrl+Shift+Right move workspace to output right
-bindsym $mod+Ctrl+Shift+Left move workspace to output left
-
-# Move focus window
-bindsym $mod+Shift+Left move left
-bindsym $mod+Shift+Down move down
-bindsym $mod+Shift+Up move up
-bindsym $mod+Shift+Right move right
-
-# Resize focus window
-bindsym $mod+Ctrl+Right resize grow right
-bindsym $mod+Ctrl+Left resize grow left
-bindsym $mod+Ctrl+Up resize grow up
-bindsym $mod+Ctrl+Down resize grow down
-
-# Toggle tiling / floating
-bindsym $mod+space floating toggle
-
-# Split in direction
-bindsym $mod+v split v
-bindsym $mod+h split h
-
-# Layout fullscreen / gaps
-bindsym $mod+f fullscreen toggle
-
-# Gaps (Sway supports basic gaps)
-bindsym $mod+KP_Add gaps inner current set 8; gaps outer current set 0
-bindsym $mod+KP_Subtract gaps inner current set 0; gaps outer current set 0
-
-# Layout split / tabbed
-bindsym $mod+s layout toggle split
-bindsym $mod+Shift+s layout tabbed
-bindsym $mod+Ctrl+s layout tabbed
-
-# Reload, restart, exit
-bindsym $mod+Shift+c reload
-bindsym $mod+Shift+r restart
-
-# client.focused | client.focused_inactive | client.unfocused | client.urgent | client.placeholder | client.background
 client.focused #195092 #195092 #FFFFFF #195092 #195092
 client.focused_inactive #000000 #000000 #195092 #195092 #000000
 client.unfocused #000000 #000000 #195092 #195092 #000000
@@ -128,13 +52,60 @@ client.urgent #5294e2 #5294e2 #FFFFFF #5294e2 #5294e2
 client.placeholder #000000 #000000 #195092 #195092 #000000
 client.background #000000
 
-# Default gaps
-default_border pixel 1
-default_floating_border pixel 1
-gaps inner 8
-gaps outer 0
+# Apps
+bindsym $mod+Return exec --no-startup-id alacritty
+bindsym $mod+e exec --no-startup-id nautilus -w
+bindsym $mod+w exec --no-startup-id chromium
+bindsym $mod+c exec --no-startup-id galculator
+bindsym $mod+j exec --no-startup-id ~/.config/scripts/japandict-lookup.sh
+bindsym $mod+n exec --no-startup-id alacritty --class btop -o "window.dimensions.lines=40" -o "window.dimensions.columns=180" -e btop
+bindsym $mod+d exec --no-startup-id noctalia msg panel-toggle launcher
+bindsym $mod+l exec --no-startup-id noctalia msg session lock
+bindsym XF86Assistant exec chromium --new-window --app=http://127.0.0.1:4170/
 
-# Switch to workspace
+# Screenshots
+bindsym Print exec --no-startup-id sh -c 'mkdir -p ~/pictures/screenshot && grim ~/pictures/screenshot/$(date +%Y-%m-%d_%H-%M-%S).png'
+bindsym $mod+Shift+w exec --no-startup-id sh -c 'grim -g "$(slurp)" - | wl-copy'
+bindsym $mod+Shift+F2 exec --no-startup-id sh -c 'grim - | wl-copy'
+
+# Focus
+bindsym $mod+Left focus left
+bindsym $mod+Down focus down
+bindsym $mod+Up focus up
+bindsym $mod+Right focus right
+
+# Move window
+bindsym $mod+Shift+Left move left
+bindsym $mod+Shift+Down move down
+bindsym $mod+Shift+Up move up
+bindsym $mod+Shift+Right move right
+
+# Move workspace between outputs
+bindsym $mod+Ctrl+Shift+Right move workspace to output right
+bindsym $mod+Ctrl+Shift+Left move workspace to output left
+
+# Resize
+bindsym $mod+Ctrl+Right resize grow right
+bindsym $mod+Ctrl+Left resize grow left
+bindsym $mod+Ctrl+Up resize grow up
+bindsym $mod+Ctrl+Down resize grow down
+
+# Kill
+bindsym $mod+q exec --no-startup-id ~/.config/scripts/kill.sh
+bindsym $mod+Shift+q [con_id="__focused__" instance="^(?!dropdown_).*$"] kill
+
+# Layout, floating and gaps
+bindsym $mod+space floating toggle
+bindsym $mod+v split v
+bindsym $mod+h split h
+bindsym $mod+f fullscreen toggle
+bindsym $mod+s layout toggle split
+bindsym $mod+Shift+s layout tabbed
+bindsym $mod+Ctrl+s layout tabbed
+bindsym $mod+KP_Add gaps inner current set 8; gaps outer current set 0
+bindsym $mod+KP_Subtract gaps inner current set 0; gaps outer current set 0
+
+# Switch workspace
 bindsym $mod+1 workspace $ws1
 bindsym $mod+2 workspace $ws2
 bindsym $mod+3 workspace $ws3
@@ -148,7 +119,7 @@ bindsym --whole-window $mod+button4 workspace prev
 bindsym --whole-window $mod+button5 workspace next
 bindsym $mod+Tab workspace next
 
-# Switch to workspace alternative
+# Switch workspace (alternative)
 bindsym Ctrl+Shift+1 workspace $ws1
 bindsym Ctrl+Shift+2 workspace $ws2
 bindsym Ctrl+Shift+3 workspace $ws3
@@ -159,7 +130,7 @@ bindsym Ctrl+Shift+7 workspace $ws7
 bindsym Ctrl+Shift+8 workspace $ws8
 bindsym Ctrl+Shift+9 workspace $ws9
 
-# Move to workspace
+# Move container to workspace
 bindsym $mod+Shift+1 move container to workspace $ws1
 bindsym $mod+Shift+2 move container to workspace $ws2
 bindsym $mod+Shift+3 move container to workspace $ws3
@@ -170,7 +141,7 @@ bindsym $mod+Shift+7 move container to workspace $ws7
 bindsym $mod+Shift+8 move container to workspace $ws8
 bindsym $mod+Shift+9 move container to workspace $ws9
 
-# Move alternative (Ctrl)
+# Move container to workspace (alternative)
 bindsym $mod+Ctrl+1 move container to workspace $ws1
 bindsym $mod+Ctrl+2 move container to workspace $ws2
 bindsym $mod+Ctrl+3 move container to workspace $ws3
@@ -181,7 +152,7 @@ bindsym $mod+Ctrl+7 move container to workspace $ws7
 bindsym $mod+Ctrl+8 move container to workspace $ws8
 bindsym $mod+Ctrl+9 move container to workspace $ws9
 
-# Workspace assign
+# Workspace assigns
 assign [class="discord"] $ws1
 assign [class="steam" title="Steam"] $ws2
 assign [class="Lutris"] $ws2
@@ -189,6 +160,61 @@ assign [class="bottles"] $ws2
 assign [class="battle.net.exe"] $ws2
 assign [class="riotclientux.exe"] $ws2
 
+# Game mode
+mode "Game" {
+    bindsym $mod+Shift+e mode "default"
+
+    bindsym $mod+1 workspace $ws1
+    bindsym $mod+2 workspace $ws2
+    bindsym $mod+3 workspace $ws3
+    bindsym $mod+4 workspace $ws4
+    bindsym $mod+5 workspace $ws5
+    bindsym $mod+6 workspace $ws6
+    bindsym $mod+7 workspace $ws7
+    bindsym $mod+8 workspace $ws8
+    bindsym $mod+9 workspace $ws9
+
+    bindsym $mod+Shift+1 move container to workspace $ws1
+    bindsym $mod+Shift+2 move container to workspace $ws2
+    bindsym $mod+Shift+3 move container to workspace $ws3
+    bindsym $mod+Shift+4 move container to workspace $ws4
+    bindsym $mod+Shift+5 move container to workspace $ws5
+    bindsym $mod+Shift+6 move container to workspace $ws6
+    bindsym $mod+Shift+7 move container to workspace $ws7
+    bindsym $mod+Shift+8 move container to workspace $ws8
+    bindsym $mod+Shift+9 move container to workspace $ws9
+}
+
+# Sway session
+bindsym $mod+Shift+c reload
+bindsym $mod+Shift+r restart
+
+# Macros
+bindsym F11 --release exec --no-startup-id killall buy.sh
+
+# Laptop lid
+bindswitch --reload --locked lid:on exec ~/.config/scripts/lid.sh on
+bindswitch --reload --locked lid:off exec ~/.config/scripts/lid.sh off
+
+# Media keys
+bindsym XF86AudioRaiseVolume exec wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+
+bindsym XF86AudioLowerVolume exec wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-
+bindsym XF86AudioMute exec wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle
+bindsym XF86AudioPlay exec playerctl play-pause
+bindsym XF86AudioStop exec playerctl play-pause
+bindsym XF86AudioNext exec noctalia msg media next
+bindsym XF86AudioPrev exec noctalia msg media previous
+bindsym --locked XF86AudioMicMute exec noctalia msg mic-mute
+
+# Brightness
+bindsym --locked XF86MonBrightnessUp exec noctalia msg brightness-up eDP-1
+bindsym --locked XF86MonBrightnessDown exec noctalia msg brightness-down eDP-1
+
+# Laptop special keys
+bindsym $mod+p exec ~/.config/scripts/lid.sh toggle
+bindsym XF86PowerOff exec noctalia msg panel-toggle session
+
+# Window configs
 for_window [class=".*"] fullscreen disable
 for_window [app_id=".*"] fullscreen disable
 
@@ -211,9 +237,7 @@ for_window [title="Emulator"] floating enable
 for_window [class="btop"] floating enable
 for_window [app_id="btop"] floating enable
 for_window [app_id="anki"] floating enable
-
-# Steam specific
-# for_window [class="steam" title="Friends List"] floating enable
+for_window [class="steam" title="Friends List"] floating enable
 for_window [class="steam" title="Settings"] floating enable
 
 # Games
@@ -236,45 +260,10 @@ for_window [class="^steam_app.*"] border none
 # Sticky
 for_window [class="firefox" title="Picture-in-Picture"] sticky enable
 
-# Custom macros
-bindsym F11 --release exec --no-startup-id killall buy.sh
-
 # Autostart
-output "Philips Consumer Electronics Company PHL 345E2 UK02042033177" mode 3440x1440@74.983Hz
-output "ASUSTek COMPUTER INC PA348CGV NBLMQS074486" mode 3440x1440@119.99Hz
-
-# Laptop lid: turn the internal panel off when closed (external monitors stay active)
-bindswitch --reload --locked lid:on exec ~/.config/scripts/lid.sh on
-bindswitch --reload --locked lid:off exec ~/.config/scripts/lid.sh off
 exec_always --no-startup-id ~/.config/scripts/lid.sh auto
-
-# Starts sway-session.target, which pulls in the user services in
-# ~/.config/systemd/user: noctalia-shell, mousehop, workspace-layout, fcitx5,
-# swayidle (laptop dim/off), easyeffects, cliphist@text, cliphist@image
-exec --no-startup-id systemctl --user import-environment WAYLAND_DISPLAY SWAYSOCK DISPLAY XDG_CURRENT_DESKTOP && dbus-update-activation-environment --systemd WAYLAND_DISPLAY SWAYSOCK DISPLAY XDG_CURRENT_DESKTOP && systemctl --user start sway-session.target
+exec --no-startup-id brightnessctl set 15%
+exec --no-startup-id systemctl --user import-environment WAYLAND_DISPLAY SWAYSOCK DISPLAY XDG_CURRENT_DESKTOP && dbus-update-activation-environment --systemd WAYLAND_DISPLAY SWAYSOCK DISPLAY XDG_CURRENT_DESKTOP && systemctl --user start sway-session.target && systemctl --user try-restart xdg-desktop-portal
 exec --no-startup-id echo "" | /usr/bin/gnome-keyring-daemon --unlock
-
-# Media keys
-bindsym XF86AudioRaiseVolume exec wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+
-bindsym XF86AudioLowerVolume exec wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-
-bindsym XF86AudioMute exec wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle
-bindsym XF86AudioPlay exec playerctl play-pause
-bindsym XF86AudioStop exec playerctl play-pause
-bindsym XF86AudioNext exec noctalia msg media next
-bindsym XF86AudioPrev exec noctalia msg media previous
-
-# Laptop panel brightness (always the internal screen, also on the lock screen)
-bindsym --locked XF86MonBrightnessUp exec noctalia msg brightness-up eDP-1
-bindsym --locked XF86MonBrightnessDown exec noctalia msg brightness-down eDP-1
-
-# Laptop special keys
-bindsym --locked XF86AudioMicMute exec noctalia msg mic-mute
-# display-switch key (sends Super+P): laptop panel off/on (stays on if it's the only screen)
-bindsym $mod+p exec ~/.config/scripts/lid.sh toggle
-# Copilot key (sends Super+Shift+F23 = XF86Assistant): Qwen Code web UI
-bindsym XF86Assistant exec chromium --new-window --app=http://127.0.0.1:4170/
-# power button: noctalia session menu (needs HandlePowerKey=ignore in
-# /etc/systemd/logind.conf.d/power-key.conf, or logind powers off first)
-bindsym XF86PowerOff exec noctalia msg panel-toggle session
 
 include ~/.config/sway/noctalia
