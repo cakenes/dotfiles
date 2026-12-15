@@ -1,0 +1,72 @@
+{
+  "env": {
+    "QWEN_CONVERSATIONS_DIR": "/home/used/.local/share/qwen-code/conversations"
+  },
+  "modelProviders": {
+    "openai": [
+      {
+        "id": "unsloth/Qwen4-35B-A3B-GGUF",
+        "name": "Local API",
+        "baseUrl": "http://127.0.0.1:8888/v1",
+        "envKey": "LLAMA_API_KEY",
+        "generationConfig": {
+          "contextWindowSize": 262144,
+          "samplingParams": {
+            "max_tokens": 32768,
+            "temperature": 1.0,
+            "top_p": 0.95,
+            "top_k": 20,
+            "min_p": 0.0
+          }
+        }
+      }
+    ]
+  },
+  "security": {
+    "auth": {
+      "selectedType": "openai"
+    }
+  },
+  "model": {
+    "name": "unsloth/Qwen4-35B-A3B-GGUF",
+    "baseUrl": "http://127.0.0.1:8888/v1",
+    "reasoningEffort": "high"
+  },
+  "worktree": {
+    "defaultForNewSessions": false
+  },
+  "permissions": {
+    "allow": [
+      "Bash(git *)",
+      "Bash(gh *)",
+      "Bash(curl *)",
+      "Bash(npm *)",
+      "Bash(npx *)",
+      "Bash(pnpm *)",
+      "Bash(yarn *)",
+      "Bash(node *)",
+      "Bash(python *)",
+      "Bash(python3 *)",
+      "Bash(pip *)",
+      "Bash(uv *)",
+      "Bash(make *)",
+      "Bash(cmake *)",
+      "Bash(gcc *)",
+      "Bash(clang *)",
+      "Bash(cargo *)",
+      "Bash(rustup *)",
+      "Bash(systemctl --user *)",
+      "Bash(ls *)",
+      "Bash(cat *)",
+      "Bash(which *)",
+      "Bash(jq *)",
+      "Bash(pwd *)"
+    ],
+    "ask": [
+      "Bash(git push --force *)",
+      "Bash(git push -f *)",
+      "Bash(git reset --hard *)"
+    ]
+  },
+  "$version": 4
+}
