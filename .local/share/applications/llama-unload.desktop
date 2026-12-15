@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=LLM Unload
+Comment=Unload all models from llama memory
+Exec=/home/used/.config/scripts/llama-unload.sh
+Icon=memory
+Terminal=false
+StartupNotify=true
+Categories=Utility;

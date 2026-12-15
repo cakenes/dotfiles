@@ -9,18 +9,10 @@ WorkingDirectory=%h
 # Engram table is read from disk on demand instead of being kept resident
 Environment=LLAMA_ARG_LAZY_MODE=on
 ExecStart=%h/.unsloth/llama.cpp/llama-server \
-  -m %h/models/Qwen4-35B-A3B-GSQ-RCO-GGUF/Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf \
-  --ple %h/models/Qwen4-35B-A3B-GSQ-RCO-GGUF/ngram/Qwen4-35B-A3B-ngram-BF16.gguf \
-  --mmproj %h/models/Qwen4-35B-A3B-GSQ-RCO-GGUF/mmproj-Qwen4-35B-A3B-BF16.gguf \
-  --alias ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS \
+  --models-preset %h/.config/llama-server/models.ini \
   --host 127.0.0.1 --port 8888 \
   --api-key-file %E/llama-server/api-key \
-  --device Vulkan0 -ngl 99 --fit off \
-  -c 262144 --parallel 4 --kv-unified --flash-attn on --no-context-shift \
-  --ctx-checkpoints 11 --jinja --metrics \
-  --reasoning on --chat-template-kwargs '{"preserve_thinking": true}' \
-  --spec-type draft-mtp --spec-draft-n-max 2 --spec-draft-sampling probabilistic \
-  --sleep-idle-seconds 900
+  --metrics
 Restart=on-failure
 RestartSec=5
 
