@@ -36,8 +36,8 @@ seat * xcursor_theme Breeze_Light 24
 # Output
 output * adaptive_sync on
 output eDP-1 scale 1.5
-output "Philips Consumer Electronics Company PHL 345E2 UK02042033177" mode 3440x1440@74.983Hz
-output "ASUSTek COMPUTER INC PA348CGV NBLMQS074486" mode 3440x1440@119.99Hz
+output "Philips Consumer Electronics Company PHL 345E2 UK02042033177" mode 3440x1440@75Hz
+output "ASUSTek COMPUTER INC PA348CGV NBLMQS074486" mode 3440x1440@120Hz
 
 # Appearance
 default_border pixel 1
