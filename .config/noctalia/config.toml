@@ -193,6 +193,7 @@ address = "Säkylä"
 [idle.behavior.screen-off]
 enabled = true
 timeout = 600
+locked_timeout = 2
 action = "screen_off"
 
 [idle.behavior.lock]
