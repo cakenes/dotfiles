@@ -5,8 +5,9 @@ Wants=network-online.target
 
 [Service]
 Type=simple
+EnvironmentFile=%h/.local/share/qwen/qwen-serve.env
 ExecStartPre=/usr/bin/mkdir -p %h/.local/share/qwen-empty
-ExecStart=/usr/bin/qwen serve --port 4170 --hostname 127.0.0.1
+ExecStart=/usr/bin/qwen serve --port 4170 --hostname 0.0.0.0 --workspace %h/.local/share/qwen-empty --session-idle-timeout-ms 60000 --session-reap-interval-ms 15000 --session-prompt-settled-close-grace-ms 0
 WorkingDirectory=%h/.local/share/qwen-empty
 Restart=on-failure
 RestartSec=5
