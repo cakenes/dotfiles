@@ -74,7 +74,7 @@ center = ["media", "workspaces"]
 end = ["tray", "screenshot", "notifications", "volume", "clipboard", "bluetooth", "network", "clock"]
 
 # The bar is shown only on the rightmost screen at runtime by
-# scripts/workspace-layout.sh (noctalia msg bar-show / bar-hide)
+# scripts/monitor/workspace-layout.sh (noctalia msg bar-show / bar-hide)
 
 # ── Bar widgets ───────────────────────────────────────────────────────────────
 
