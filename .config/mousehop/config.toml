@@ -1,5 +1,5 @@
 [[clients]]
-hostname = "192.168.2.11"
+hostname = ""
 ips = []
 position = "left"
 activate_on_startup = true

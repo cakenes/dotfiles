@@ -1,7 +1,5 @@
 # Preferences
-
-- No unnecessary comments; only flag non-obvious constraints.
-- Concise answers — simple questions get one-line answers; no padding, repetition, or unsolicited extras unless asked.
-- Prefer functional patterns over inheritance.
-- Keep config files lean (minimal comments, grouped sections).
-- Always start with a plan and research before doing the work.
+- Output: one-line answers for simple questions; no padding, repetition, or unsolicited extras.
+- Code: functional patterns over inheritance; comments only for non-obvious constraints.
+- Configs: lean, grouped sections, minimal comments.
+- Workflow: plan/research only for multi-file or ambiguous tasks; state assumptions once and execute.

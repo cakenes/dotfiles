@@ -2,6 +2,14 @@
   "env": {
     "QWEN_CONVERSATIONS_DIR": "/home/used/.local/share/qwen-code/conversations"
   },
+  "mcpServers": {
+    "home-assistant": {
+      "httpUrl": "${HA_MCP_URL}",
+      "headers": {
+        "Authorization": "Bearer ${HA_MCP_TOKEN}"
+      }
+    }
+  },
   "hooks": {
     "SessionStart": [
       {
@@ -35,7 +43,7 @@
         "id": "unsloth/Qwen4-35B-A3B-GGUF",
         "name": "Local API",
         "baseUrl": "http://127.0.0.1:8888/v1",
-        "envKey": "LLAMA_API_KEY",
+        "envKey": "LLM_API_KEY",
         "generationConfig": {
           "contextWindowSize": 524288,
           "samplingParams": {
@@ -43,7 +51,8 @@
             "temperature": 1.0,
             "top_p": 0.95,
             "top_k": 20,
-            "min_p": 0.0
+            "min_p": 0.0,
+            "presence_penalty": 1.2
           }
         }
       }
