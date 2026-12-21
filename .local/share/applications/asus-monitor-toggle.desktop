@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Toggle Asus (DP-4)
+Comment=Switch the ASUS PA348CGV monitor on or off (DP-4)
+Exec=/home/used/.config/scripts/monitor/toggle-output.sh DP-4
+Icon=video-display
+Terminal=false
+Categories=Utility;HardwareSettings;

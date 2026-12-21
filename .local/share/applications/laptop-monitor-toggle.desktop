@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Toggle Laptop (eDP-1)
+Comment=Switch the internal panel on or off (eDP-1)
+Exec=/home/used/.config/scripts/lid.sh toggle
+Icon=computer
+Terminal=false
+Categories=Utility;HardwareSettings;

@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Toggle Philips (DP-5)
+Comment=Switch the Philips 345E2 monitor on or off (DP-5)
+Exec=/home/used/.config/scripts/monitor/toggle-output.sh DP-5
+Icon=video-display
+Terminal=false
+Categories=Utility;HardwareSettings;
