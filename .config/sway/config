@@ -64,9 +64,9 @@ bindsym $mod+l exec --no-startup-id noctalia msg session lock
 bindsym XF86Assistant exec chromium --new-window --app=http://127.0.0.1:4170/
 
 # Screenshots
-bindsym Print exec --no-startup-id sh -c 'mkdir -p ~/pictures/screenshot && grim ~/pictures/screenshot/$(date +%Y-%m-%d_%H-%M-%S).png'
-bindsym $mod+Shift+w exec --no-startup-id sh -c 'grim -g "$(slurp)" - | wl-copy'
-bindsym $mod+Shift+F2 exec --no-startup-id sh -c 'grim - | wl-copy'
+bindsym Print exec --no-startup-id noctalia msg screenshot-fullscreen
+bindsym $mod+Shift+w exec --no-startup-id noctalia msg screenshot-region
+bindsym $mod+Shift+F2 exec --no-startup-id noctalia msg screenshot-window
 
 # Focus
 bindsym $mod+Left focus left

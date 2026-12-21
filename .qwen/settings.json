@@ -40,8 +40,25 @@
   "modelProviders": {
     "openai": [
       {
+        "id": "Lucebox/LuceQwen4-35B-Fast-GGUF",
+        "name": "Local API (Luce Fast)",
+        "baseUrl": "http://127.0.0.1:8888/v1",
+        "envKey": "LLM_API_KEY",
+        "generationConfig": {
+          "contextWindowSize": 524288,
+          "samplingParams": {
+            "max_tokens": 32768,
+            "temperature": 1.0,
+            "top_p": 0.95,
+            "top_k": 20,
+            "min_p": 0.0,
+            "presence_penalty": 1.2
+          }
+        }
+      },
+      {
         "id": "unsloth/Qwen4-35B-A3B-GGUF",
-        "name": "Local API",
+        "name": "Local API (Qwen4 fallback)",
         "baseUrl": "http://127.0.0.1:8888/v1",
         "envKey": "LLM_API_KEY",
         "generationConfig": {
@@ -64,7 +81,7 @@
     }
   },
   "model": {
-    "name": "unsloth/Qwen4-35B-A3B-GGUF",
+    "name": "Lucebox/LuceQwen4-35B-Fast-GGUF",
     "baseUrl": "http://127.0.0.1:8888/v1",
     "reasoningEffort": "high"
   },
