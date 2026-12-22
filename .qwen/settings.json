@@ -8,6 +8,15 @@
       "headers": {
         "Authorization": "Bearer ${HA_MCP_TOKEN}"
       }
+    },
+    "github": {
+      "command": "/home/used/.local/bin/github-mcp-server",
+      "args": [
+        "stdio"
+      ],
+      "env": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "${GH_TOKEN}"
+      }
     }
   },
   "hooks": {
