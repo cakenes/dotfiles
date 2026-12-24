@@ -9,6 +9,32 @@
         "Authorization": "Bearer ${HA_MCP_TOKEN}"
       }
     },
+    "chrome-devtools": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "chrome-devtools-mcp@1.17.0",
+        "--executablePath",
+        "/usr/bin/chromium",
+        "--isolated",
+        "--no-usage-statistics",
+        "--no-performance-crux",
+        "--no-category-memory"
+      ],
+      "env": {
+        "CHROME_DEVTOOLS_MCP_NO_UPDATE_CHECKS": "1"
+      }
+    },
+    "antd": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@ant-design/cli@6.7.4",
+        "mcp",
+        "--version",
+        "6.7.2"
+      ]
+    },
     "github": {
       "command": "/home/used/.local/bin/github-mcp-server",
       "args": [
@@ -25,9 +51,21 @@
         "hooks": [
           {
             "type": "command",
-            "command": "/home/used/.config/scripts/models/gufo-load.sh",
+            "command": "systemctl --user is-active --quiet gufo-muse.service || /home/used/.config/scripts/models/gufo-load.sh",
             "timeout": 330,
-            "statusMessage": "Waking gufo…"
+            "statusMessage": "Waking gufo\u2026"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/home/used/.config/scripts/models/qwen-check.sh",
+            "timeout": 120,
+            "statusMessage": "Checking types and lint…"
           }
         ]
       }
@@ -40,7 +78,7 @@
             "type": "command",
             "command": "/home/used/.config/scripts/models/gufo-session-stop.sh",
             "timeout": 30,
-            "statusMessage": "Stopping gufo…"
+            "statusMessage": "Stopping gufo\u2026"
           }
         ]
       }
@@ -49,36 +87,63 @@
   "modelProviders": {
     "openai": [
       {
-        "id": "Lucebox/LuceQwen4-35B-Fast-GGUF",
-        "name": "Local API (Luce Fast)",
+        "id": "Swift-Qwen4-35B-A3B",
+        "name": "Qwen4 Swift",
+        "capabilities": {
+          "reasoning": {
+            "profile": "openai-effort",
+            "efforts": [
+              "low",
+              "high",
+              "xhigh"
+            ],
+            "defaultEffort": "xhigh"
+          }
+        },
         "baseUrl": "http://127.0.0.1:8888/v1",
         "envKey": "LLM_API_KEY",
         "generationConfig": {
-          "contextWindowSize": 524288,
+          "contextWindowSize": 262144,
+          "modalities": {
+            "image": true
+          },
           "samplingParams": {
-            "max_tokens": 32768,
+            "max_tokens": 65536,
             "temperature": 1.0,
             "top_p": 0.95,
             "top_k": 20,
             "min_p": 0.0,
-            "presence_penalty": 1.2
+            "presence_penalty": 0
           }
         }
       },
       {
-        "id": "unsloth/Qwen4-35B-A3B-GGUF",
-        "name": "Local API (Qwen4 fallback)",
+        "id": "Muse-Glimmer-1.5-30B",
+        "name": "Muse Glimmer 1.5",
         "baseUrl": "http://127.0.0.1:8888/v1",
         "envKey": "LLM_API_KEY",
+        "capabilities": {
+          "reasoning": {
+            "profile": "openai-effort",
+            "efforts": [
+              "low",
+              "medium",
+              "high",
+              "xhigh"
+            ],
+            "defaultEffort": "xhigh"
+          }
+        },
         "generationConfig": {
-          "contextWindowSize": 524288,
+          "contextWindowSize": 262144,
+          "modalities": {
+            "image": true
+          },
           "samplingParams": {
             "max_tokens": 32768,
             "temperature": 1.0,
             "top_p": 0.95,
-            "top_k": 20,
-            "min_p": 0.0,
-            "presence_penalty": 1.2
+            "top_k": 64
           }
         }
       }
@@ -90,9 +155,21 @@
     }
   },
   "model": {
-    "name": "Lucebox/LuceQwen4-35B-Fast-GGUF",
+    "name": "Swift-Qwen4-35B-A3B",
     "baseUrl": "http://127.0.0.1:8888/v1",
-    "reasoningEffort": "high"
+    "reasoningEffort": "xhigh"
+  },
+  "context": {
+    "autoCompactTokenLimit": 150000
+  },
+  "ui": {
+    "enableFollowupSuggestions": false
+  },
+  "tools": {
+    "lspEnabled": true
+  },
+  "memory": {
+    "enableManagedAutoDream": false
   },
   "worktree": {
     "defaultForNewSessions": false

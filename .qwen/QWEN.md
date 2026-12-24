@@ -3,3 +3,11 @@
 - Code: functional patterns over inheritance; comments only for non-obvious constraints.
 - Configs: lean, grouped sections, minimal comments.
 - Workflow: plan/research only for multi-file or ambiguous tasks; state assumptions once and execute.
+- Edits: always `read_file` a file before editing it; reading it with `cat`, `sed` or `grep` doesn't count, and the edit will be rejected.
+- Before coding: re-read the request and list each requirement.
+- Reuse: before new UI or logic, find how the codebase already does it and copy that; new patterns only when nothing fits.
+- Simplicity: keep small things inline; split out or abstract only for an obvious gain.
+- Scope: do only what was asked; mention other findings instead of acting on them.
+- Bugs: find the cause before changing code; after two failed fixes, undo them and rethink.
+- Claims: say something works or looks right only after running it or seeing a screenshot; otherwise say it's unchecked.
+- Before finishing: run the code or tests once, check each requirement, fix what fails.
