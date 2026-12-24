@@ -1,6 +1,6 @@
 id = "local/sysstats"
 name = "Sysstats"
-version = "1.1.0"
+version = "1.2.0"
 plugin_api = 46
 author = "local"
 license = "MIT"
@@ -50,7 +50,7 @@ key = "group_by_app"
 type = "bool"
 label_key = "settings.group_by_app.label"
 description_key = "settings.group_by_app.description"
-default = false
+default = true
 
 [[setting]]
 key = "rows_per_metric"
