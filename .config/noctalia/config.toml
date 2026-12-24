@@ -81,9 +81,6 @@ end = ["tray", "screenshot", "notifications", "volume", "clipboard", "bluetooth"
 [widget.sysstats]
 type = "local/sysstats:sysstats"
 
-[widget.sysstats.actions]
-left = "panel-toggle control-center system"
-
 [widget.sysmon-cpu]
 type = "sysmon"
 stat = "cpu_usage"
