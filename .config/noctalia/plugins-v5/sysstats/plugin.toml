@@ -1,0 +1,12 @@
+id = "local/sysstats"
+name = "Sysstats"
+version = "1.0.0"
+plugin_api = 46
+author = "local"
+license = "MIT"
+icon = "cpu-usage"
+description = "Battery, power draw, CPU, GPU, hottest temperature and memory in one bar widget."
+
+[[widget]]
+id = "sysstats"
+entry = "widget.luau"

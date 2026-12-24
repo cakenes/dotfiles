@@ -69,7 +69,7 @@ scale = 1.0
 shadow = true
 show_tooltip = false
 smart_auto_hide = false
-start = ["control-center", "sysmon-cpu", "sysmon-ram", "sysmon-gpu-temp", "launcher", "active_window"]
+start = ["control-center", "sysstats", "sysmon-cpu", "sysmon-ram", "sysmon-gpu-temp", "launcher", "active_window"]
 center = ["media", "workspaces"]
 end = ["tray", "screenshot", "notifications", "volume", "clipboard", "bluetooth", "network", "clock"]
 
@@ -77,6 +77,12 @@ end = ["tray", "screenshot", "notifications", "volume", "clipboard", "bluetooth"
 # scripts/monitor/workspace-layout.sh (noctalia msg bar-show / bar-hide)
 
 # ── Bar widgets ───────────────────────────────────────────────────────────────
+
+[widget.sysstats]
+type = "local/sysstats:sysstats"
+
+[widget.sysstats.actions]
+left = "panel-toggle control-center system"
 
 [widget.sysmon-cpu]
 type = "sysmon"
