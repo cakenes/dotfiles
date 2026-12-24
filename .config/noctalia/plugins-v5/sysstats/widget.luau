@@ -58,3 +58,7 @@ function update()
   end
   barWidget.render(ui.row({ gap = 8, align = "center" }, children))
 end
+
+function onClick()
+  noctalia.togglePanel("local/sysstats:panel")
+end

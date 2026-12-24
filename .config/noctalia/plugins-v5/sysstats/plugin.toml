@@ -1,12 +1,63 @@
 id = "local/sysstats"
 name = "Sysstats"
-version = "1.0.0"
+version = "1.1.0"
 plugin_api = 46
 author = "local"
 license = "MIT"
 icon = "cpu-usage"
-description = "Battery, power draw, CPU, GPU, hottest temperature and memory in one bar widget."
+description = "Battery, power draw, CPU, GPU, hottest temperature and memory in one bar widget, with a process panel."
+dependencies = ["python3", "kill"]
 
 [[widget]]
 id = "sysstats"
 entry = "widget.luau"
+
+[[service]]
+id = "sampler"
+entry = "service.luau"
+
+[[panel]]
+id = "panel"
+entry = "panel.luau"
+width = 880
+height = 760
+placement = "attached"
+position = "auto"
+open_near_click = true
+
+[[setting]]
+key = "interval_ms"
+type = "int"
+label_key = "settings.interval_ms.label"
+description_key = "settings.interval_ms.description"
+default = 2000
+min = 500
+max = 10000
+
+[[setting]]
+key = "cpu_scale"
+type = "select"
+label_key = "settings.cpu_scale.label"
+description_key = "settings.cpu_scale.description"
+default = "machine"
+options = [
+  { value = "machine", label_key = "settings.cpu_scale.machine" },
+  { value = "core", label_key = "settings.cpu_scale.core" },
+]
+
+[[setting]]
+key = "group_by_app"
+type = "bool"
+label_key = "settings.group_by_app.label"
+description_key = "settings.group_by_app.description"
+default = false
+
+[[setting]]
+key = "rows_per_metric"
+type = "int"
+label_key = "settings.rows_per_metric.label"
+description_key = "settings.rows_per_metric.description"
+default = 40
+min = 5
+max = 500
+advanced = true
