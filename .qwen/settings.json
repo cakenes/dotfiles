@@ -35,6 +35,19 @@
         "6.7.2"
       ]
     },
+    "unifi": {
+      "command": "uvx",
+      "args": [
+        "unifi-network-mcp@0.63.0"
+      ],
+      "env": {
+        "UNIFI_NETWORK_HOST": "${UNIFI_HOST}",
+        "UNIFI_NETWORK_USERNAME": "${UNIFI_USERNAME}",
+        "UNIFI_NETWORK_PASSWORD": "${UNIFI_PASSWORD}",
+        "UNIFI_NETWORK_VERIFY_SSL": "false",
+        "UNIFI_READ_ONLY": "true"
+      }
+    },
     "github": {
       "command": "/home/used/.local/bin/github-mcp-server",
       "args": [
@@ -150,6 +163,9 @@
     ]
   },
   "security": {
+    "folderTrust": {
+      "enabled": true
+    },
     "auth": {
       "selectedType": "openai"
     }
